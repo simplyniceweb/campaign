@@ -1,0 +1,73 @@
+<div class="my-4">
+  {% if view == 'admin' %}
+    <h4 class="fw-semibold mb-3">📊 Global Campaign Performance Overview</h4>
+    <p class="text-muted small mb-4">Summary of all clients' email campaigns across the platform.</p>
+  {% else %}
+    <h4 class="fw-semibold mb-3">📊 Your Campaign Performance Overview</h4>
+    <p class="text-muted small mb-4">Overview of your campaign activity and engagement performance.</p>
+  {% endif %}
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4 text-center">
+  <div class="col-6 col-lg-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <p class="text-muted small mb-1">Emails Sent</p>
+        <h5 class="fw-bold mb-0">{{ stats.sent ? stats.sent|number_format : '—' }}</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <p class="text-muted small mb-1">Delivered</p>
+        <h5 class="fw-bold text-success mb-0">{{ stats.delivered ? stats.delivered|number_format : '—' }}</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <p class="text-muted small mb-1">Open Rate</p>
+        <h5 class="fw-bold text-primary mb-0">{{ stats.openRate ? stats.openRate : '—' }}%</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <p class="text-muted small mb-1">Click Rate</p>
+        <h5 class="fw-bold text-warning mb-0">{{ stats.clickRate ? stats.clickRate : '—' }}%</h5>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h6 class="fw-semibold text-secondary mb-3">Delivery Rate</h6>
+        <canvas id="{{ view }}_deliveryChart" height="250"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h6 class="fw-semibold text-secondary mb-3">Engagement Trend (7 Days)</h6>
+        <canvas id="{{ view }}_engagementChart" height="250"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Top Campaigns -->
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <h6 class="fw-semibold text-secondary mb-3">Top Performing Campaigns</h6>
+    <canvas id="{{ view }}_topCampaignsChart" height="300"></canvas>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+{# templates/home/index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Welcome to Qampagne{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    {# Hero Section #}
+    <section class="text-center mb-5">
+        <h1><i class="bi bi-envelope-at"></i></h1>
+        <h1 class="fw-bold display-5">Qampagne</h1>
+        <h1 class="display-4 fw-bold mb-3">Grow Your Business with Smarter Email Campaigns</h1>
+        <p class="lead text-muted mb-4">
+            Manage subscribers, design campaigns, and track performance — all in one place.
+        </p>
+        <a href="#" class="btn btn-primary btn-lg me-2">
+            Get Started Free
+        </a>
+        {% if app.user.name is defined %}
+            <a href="{{ path('app_user_dashboard') }}" class="btn btn-outline-success btn-lg me-2">
+                Dashboard
+            </a>
+            <form action="{{ path('app_logout') }}" method="post" class="d-inline">
+                <button class="btn btn-danger btn-lg">Log Out</button>
+            </form>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="btn btn-outline-primary btn-lg">
+                Log In
+            </a>
+        {% endif %}
+    </section>
+
+    {# Features Section #}
+    <section class="row text-center mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 fw-semibold mb-2">Subscriber Management</h3>
+                    <p class="text-muted">Import, segment, and manage your email lists with ease.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 fw-semibold mb-2">Campaign Builder</h3>
+                    <p class="text-muted">Drag & drop editor with customizable templates.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 fw-semibold mb-2">Analytics & Insights</h3>
+                    <p class="text-muted">Track opens, clicks, and conversions in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Pricing Section #}
+    <section class="text-center mb-5">
+        <h2 class="h3 fw-bold mb-4">Simple Pricing</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h5 fw-semibold">Starter</h3>
+                        <p class="display-6 fw-bold my-3">$9<span class="fs-6">/mo</span></p>
+                        <p class="text-muted mb-3">For small businesses</p>
+                        <a href="#" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow border-primary">
+                    <div class="card-body">
+                        <h3 class="h5 fw-semibold text-primary">Pro</h3>
+                        <p class="display-6 fw-bold my-3">$29<span class="fs-6">/mo</span></p>
+                        <p class="text-muted mb-3">For growing teams</p>
+                        <a href="#" class="btn btn-primary">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h3 class="h5 fw-semibold">Enterprise</h3>
+                        <p class="display-6 fw-bold my-3">Custom</p>
+                        <p class="text-muted mb-3">Tailored solutions</p>
+                        <a href="#" class="btn btn-primary">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Call to Action #}
+    <section class="text-center">
+        <h2 class="h3 fw-bold mb-3">Ready to get started?</h2>
+        <a href="#" class="btn btn-lg btn-primary">
+            Start Free Trial
+        </a>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{{ form_start(form) }}
+
+<div class="mb-3">
+    {{ form_label(form.code, null, { label_attr: { class: 'form-label fw-bold' } }) }}
+    {{ form_widget(form.code, { attr: { class: 'form-control', placeholder: 'Enter language code' } }) }}
+    {{ form_errors(form.code) }}
+</div>
+
+<div class="mb-3">
+    {{ form_label(form.name, null, { label_attr: { class: 'form-label fw-bold' } }) }}
+    {{ form_widget(form.name, { attr: { class: 'form-control', placeholder: 'Enter language name' } }) }}
+    {{ form_errors(form.name) }}
+</div>
+
+<a href="{{ path('app_admin_language_index') }}" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left"></i> Back to list</a>
+<button class="btn btn-primary btn-sm" type="submit"><i class="bi bi-save"></i> Save</button>
+
+{{ form_end(form) }}

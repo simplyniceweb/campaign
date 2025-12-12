@@ -1,0 +1,85 @@
+{% extends 'user.base.html.twig' %}
+
+{% block title %}Mailing list index{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">📋 Mailing Lists</h1>
+        <a href="{{ path('app_mailing_list_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i> Create New
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Import</th>
+                        <th scope="col">Export</th>
+                        <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mailing_list in mailing_lists %}
+                        <tr>
+                            <td>{{ mailing_list.id }}</td>
+                            <td>{{ mailing_list.name }}</td>
+                            <td>
+                                {% if mailing_list.viewStatus == 5 %}
+                                    <span class="btn btn-sm btn-success">Active</span>
+                                {% elseif mailing_list.viewStatus == 1 %}
+                                    <span class="btn btn-sm btn-secondary">Inactive</span>
+                                {% else %}
+                                    <span class="btn btn-sm btn-light text-dark">{{ mailing_list.viewStatus }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="{{ path('subscribers_import', {'mailing': mailing_list.id}) }}" class="btn btn-success text-white ms-2">
+                                    <i class="bi bi-upload ms-1"></i> Import <span class="d-none d-sm-inline">Subscribers</span>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ path('subscribers_export', {'mailing': mailing_list.id}) }}" class="btn btn-info text-white ms-2">
+                                    <i class="bi bi-download ms-1"></i> Export <span class="d-none d-sm-inline">Subscribers</span>
+                                </a>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-nowrap justify-content-end gap-1">
+                                    <a 
+                                        href="{{ path('app_mailing_list_show', {'id': mailing_list.id}) }}" 
+                                        class="btn btn-info btn-sm text-white d-inline-flex align-items-center">
+                                        <i class="bi bi-eye"></i>
+                                        <span class="d-none d-sm-inline ms-1">View</span>
+                                    </a>
+                                    <a 
+                                        href="{{ path('app_mailing_list_edit', {'id': mailing_list.id}) }}" 
+                                        class="btn btn-primary btn-sm text-white d-inline-flex align-items-center">
+                                        <i class="bi bi-pencil"></i>
+                                        <span class="d-none d-sm-inline ms-1">Edit</span>
+                                    </a>
+                                    {% include 'mailing_list/_delete_form.html.twig' with {'id': mailing_list.id, button_class: 'btn btn-danger btn-sm d-inline-flex align-items-center'} %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">No records found</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

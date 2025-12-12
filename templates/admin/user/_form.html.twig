@@ -1,0 +1,49 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}User Form{% endblock %}
+
+{% block stylesheets %}
+    <style>
+    #sidebar {
+        margin-top:  0 !important;
+    }
+    .form-check input[type="checkbox"] {
+        margin-right: 0.5rem;
+    }
+    .form-check input[type="checkbox"]~label {
+        margin-right: 1rem;
+    }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h2>{{ button_label|default('Save User') }}</h2>
+
+    {{ form_start(form) }}
+    <div class="row g-3">
+        <div class="col-md-6">
+            {{ form_row(form.email) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_row(form.name) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_row(form.password) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_row(form.roles) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_row(form.client) }}
+        </div>
+    </div>
+
+    {# This will render hidden fields like _token without labels #}
+    {{ form_rest(form) }}
+
+    <a href="{{ path('app_admin_user_index') }}" class="btn btn-sm btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Back to List</a>
+    <button class="btn btn-sm btn-primary mt-3"><i class="bi bi-save"></i> {{ button_label|default('Save') }}</button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

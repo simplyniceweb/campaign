@@ -1,0 +1,75 @@
+{% extends 'user.base.html.twig' %}
+
+{% block title %}Subscriber index{% endblock %}
+
+{% block body %}
+<div class="p-4">
+    <div class="d-flex align-items-center mb-4">
+        <h1 class="mb-0">📋 Subscriber Lists</h1>
+    </div>
+    <div class="d-block float-end-lg mb-4">
+        <a href="{{ path('app_subscriber_new') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle ms-1"></i> Create <span class="d-none d-sm-inline">New</span>
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Email</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Tags</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for subscriber in subscribers %}
+                <tr>
+                    <td>{{ subscriber.id }}</td>
+                    <td>{{ subscriber.email }}</td>
+                    <td>{{ subscriber.firstName }}</td>
+                    <td>{{ subscriber.lastName }}</td>
+                    <td class="text-nowrap">
+                        {% if subscriber.tags %}
+                            {% for tag in subscriber.tags %}
+                                <button class="btn btn-sm btn-info text-dark">{{ tag }}</button>
+                            {% endfor %}
+                        {% else %}
+                            <span class="text-muted">No tags</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <div class="d-inline-flex flex-nowrap justify-content-end gap-1">
+                            <a href="{{ path('app_subscriber_show', {'id': subscriber.id}) }}" 
+                                class="btn btn-sm btn-info text-white d-inline-flex align-items-center">
+                                <i class="bi bi-eye"></i>
+                                <span class="d-none d-sm-inline ms-1">View</span>
+                            </a>
+                            <a href="{{ path('app_subscriber_edit', {'id': subscriber.id}) }}" 
+                                class="btn btn-sm btn-primary d-inline-flex align-items-center">
+                                <i class="bi bi-pencil"></i>
+                                <span class="d-none d-sm-inline ms-1">Edit</span>
+                            </a>
+                            {% include 'subscriber/_delete_form.html.twig' with {'id': subscriber.id, button_class: 'btn btn-danger btn-sm'} %}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="9" class="text-center text-muted py-3">
+                        No subscribers found.
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center">
+            {{ knp_pagination_render(subscribers, '@KnpPaginator/Pagination/bootstrap_v5_pagination.html.twig') }}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

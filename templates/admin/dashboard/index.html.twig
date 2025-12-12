@@ -1,0 +1,66 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Qampagne - {% endblock %}
+
+{% block body %}
+<div class="p-4">
+    <h1>🎉 Welcome to your dashboard!</h1>
+    <p>Here you can manage your campaigns, subscribers, mailing list and more.</p>
+</div>
+<div class="p-6 bg-gray-100 min-h-screen">
+    {% include '_charts.html.twig' with {
+    view: 'admin',
+    stats: {
+        sent: 122000,
+        delivered: 117500,
+        openRate: 54,
+        clickRate: 19
+    }
+    } %}
+</div>
+{% endblock %}
+
+{% block footerscript %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function initDashboardCharts(prefix) {
+        const deliveryChart = new Chart(document.getElementById(`${prefix}_deliveryChart`), {
+            type: 'doughnut',
+            data: {
+            labels: ['Delivered', 'Bounced'],
+            datasets: [{
+                data: [4200, 300],
+                backgroundColor: ['#28a745', '#dc3545']
+            }]
+            },
+            options: { plugins: { legend: { position: 'bottom' } } }
+        });
+
+        const engagementChart = new Chart(document.getElementById(`${prefix}_engagementChart`), {
+            type: 'line',
+            data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [
+                { label: 'Open Rate', data: [50, 53, 49, 61, 58, 60, 65], borderColor: '#007bff', tension: 0.3 },
+                { label: 'Click Rate', data: [12, 14, 11, 15, 13, 16, 18], borderColor: '#ffc107', tension: 0.3 }
+            ]
+            },
+            options: { plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+        });
+
+        const topChart = new Chart(document.getElementById(`${prefix}_topCampaignsChart`), {
+            type: 'bar',
+            data: {
+            labels: ['Promo A', 'Promo B', 'Newsletter #12', 'Black Friday', 'Summer Sale'],
+            datasets: [
+                { label: 'Open Rate (%)', data: [68, 62, 49, 72, 65], backgroundColor: '#007bff' },
+                { label: 'Click Rate (%)', data: [21, 18, 15, 24, 20], backgroundColor: '#ffc107' }
+            ]
+            },
+            options: { plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+        });
+        }
+
+        initDashboardCharts('{{ view }}');
+    </script>
+{% endblock %}

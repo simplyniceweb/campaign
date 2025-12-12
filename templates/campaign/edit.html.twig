@@ -1,0 +1,9 @@
+{% extends 'user.base.html.twig' %}
+
+{% block title %}Edit Campaign{% endblock %}
+
+{% block body %}
+    <h1>📢 Edit Campaign</h1>
+
+    {{ include('campaign/_form.html.twig', {'button_label': 'Update'}) }}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'user.base.html.twig' %}
+
+{% block title %}Edit Template{% endblock %}
+
+{% block body %}
+    <h1><i class="bi bi-file-earmark-richtext"></i> Edit Template</h1>
+
+    {{ include('template/_form.html.twig', {'button_label': 'Update'}) }}
+{% endblock %}

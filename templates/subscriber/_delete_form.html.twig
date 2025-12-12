@@ -1,0 +1,11 @@
+<form 
+    method="post" 
+    action="{{ path('app_subscriber_delete', {'id': subscriber.id}) }}" 
+    onsubmit="return confirm('Are you sure you want to delete this item?');"
+    style="display:inline-flex;">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ subscriber.id) }}">
+    <button class="{% if button_class is defined %}{{ button_class }}{% else %}btn{% endif %}">
+        <i class="bi bi-trash"></i> 
+        <span class="d-none d-sm-inline ms-1">Delete</span>
+    </button>
+</form>

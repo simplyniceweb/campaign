@@ -1,0 +1,23 @@
+<div class="container mt-4">
+    <h2 class="mb-4">{{ form.vars.value.id ? 'Edit Client' : 'Create Client' }}</h2>
+
+    {{ form_start(form, {'attr': {'class': 'row g-3'}}) }}
+
+        <div class="col-md-6">
+            {{ form_row(form.name, {
+                'label': 'Name',
+                'attr': {'class': 'form-control'}
+            }) }}
+        </div>
+
+        <div class="col-12 mt-3">
+            <a href="{{ path('app_admin_client_index') }}" class="btn btn-sm btn-secondary ms-2">
+                <i class="bi bi-arrow-left"></i> Back to list
+            </a>
+            <button type="submit" class="btn btn-sm btn-primary">
+                <i class="bi bi-save"></i> {{ button_label|default('Save') }}
+            </button>
+        </div>
+
+    {{ form_end(form) }}
+</div>

@@ -1,0 +1,134 @@
+php bin/console doctrine:migrations:diff; php bin/console doctrine:migrations:migrate
+php bin/console messenger:consume async -vv ## run this to send email using symfony worker
+php bin/console app:send-scheduled-campaigns ## run this via cron every hour to send all scheduled email campaign
+
+📨 Qampagne – End-to-End Flow
+1. Public Entry Point
+
+A visitor lands on your public homepage (/).
+
+They see what Qampagne does → newsletter campaigns, stats, pricing.
+
+They can either:
+
+Sign Up (Register) → creates a new Client + first User.
+
+Log In → existing Client/User dashboard.
+
+2. Admin Setup (Super Admin Role)
+
+Admin creates a Client (e.g. Acme Corp).
+
+Admin assigns at least one User for that client.
+
+Admin manages subscription plans, limits, and system-wide settings.
+
+👉 Admin can also:
+
+Suspend a client if payment fails.
+
+Set limits (# of subscribers, campaigns/month).
+
+Monitor all activity across tenants.
+
+3. Client-Side Flow (Client Users)
+
+Once inside their own tenant:
+
+a) Mailing Lists
+
+Client user creates mailing lists (e.g. “Customers”, “Leads”).
+
+They add/import Subscribers (email addresses + optional fields).
+
+Subscriber data is isolated per client (no overlap).
+
+b) Templates
+
+Client user designs email templates:
+
+Drag-and-drop editor OR prebuilt templates.
+
+Templates stored under that client only.
+
+c) Campaigns
+
+Client user creates a Campaign:
+
+Select mailing list(s).
+
+Choose template.
+
+Set subject line, from name, etc.
+
+Schedule or send immediately.
+
+4. Sending Mechanism
+
+When a campaign is sent:
+
+Campaign is stored in DB with status = “queued”.
+
+Messenger / Worker Queue processes sending:
+
+Each subscriber = one message job.
+
+Worker fetches job → sends via SMTP/API (SendGrid, SES, etc).
+
+Response stored (success/failure).
+
+Sending is asynchronous → avoids blocking UI.
+
+5. Tracking & Statistics
+
+Links in emails can be rewritten with tracking IDs.
+
+Open tracking pixel can log views.
+
+Stats stored in DB:
+
+Sent count
+
+Delivered / bounced
+
+Open rate
+
+Click rate
+
+6. Bounce & Complaint Handling
+
+Your ESP (SES, SendGrid, etc.) sends a Webhook on bounce/spam.
+
+Webhook updates subscriber status in DB:
+
+Hard bounce → unsubscribe automatically.
+
+Complaint → mark as inactive.
+
+Ensures reputation stays clean.
+
+7. Monitoring & Support (Admin Side)
+
+Super Admin dashboard features:
+
+📊 Global stats across all clients.
+
+📜 System logs (queue issues, errors).
+
+🚨 Bounces & spam complaints across all tenants.
+
+🔄 Manually trigger queues (retry stuck jobs).
+
+8. Client Responsibilities
+
+Each client user is responsible for:
+
+Managing their own lists & subscribers.
+
+Designing their own templates.
+
+Sending their own campaigns.
+
+Checking stats only for their client.
+
+They cannot see or affect other clients.

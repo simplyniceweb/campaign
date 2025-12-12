@@ -1,0 +1,13 @@
+{% extends 'user.base.html.twig' %}
+
+{% block title %}New Mailing list{% endblock %}
+
+{% block body %}
+    <h1>📋 Create Mailing List</h1>
+
+    {{ include('mailing_list/_form.html.twig') }}
+{% endblock %}
+
+{% block footerscript %}
+    {{ include('mailing_list/_script.html.twig') }}
+{% endblock %}

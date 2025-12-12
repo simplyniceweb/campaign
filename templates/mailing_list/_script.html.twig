@@ -1,0 +1,24 @@
+<script>
+    $(document).ready(function() {
+        $('#mailing_list_subscriber').select2({
+            ajax: {
+                url: '/user/subscriber/search',
+                dataType: 'json',
+                delay: 250,
+                data: function (params) {
+                    return {
+                        term: params.term
+                    };
+                },
+                processResults: function (data, params) {
+                    return {
+                        results: data.results
+                    };
+                },
+                cache: true
+            },
+            placeholder: 'Search for an item',
+            minimumInputLength: 2
+        });
+    });
+</script>

@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@ckeditor/ckeditor5-html-embed": "^46.0.3",
+    "@ckeditor/ckeditor5-source-editing": "^46.0.3",
+    "@symfony/webpack-encore": "^5.1.0"
+  },
+  "devDependencies": {
+    "webpack": "^5.101.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "scripts": {
+    "dev": "encore dev",
+    "dev-server": "encore dev-server",
+    "watch": "encore dev --watch",
+    "build": "encore production"
+  }
+}

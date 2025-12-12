@@ -1,0 +1,83 @@
+{% extends 'user.base.html.twig' %}
+
+{% block title %}Template index{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0"><i class="bi bi-file-earmark-richtext"></i> Templates</h1>
+        <a href="{{ path('app_template_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i> Create New
+        </a>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th class="text-nowrap">HTML Content</th>
+                    <th class="text-nowrap">Text Content</th>
+                    <th>Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for template in templates %}
+                <tr>
+                    <td>{{ template.id }}</td>
+                    <td class="fw-semibold text-nowrap">{{ template.name }}</td>
+                    <td class="text-nowrap">
+                        <a href="{{ path('app_template_show', {'id': template.id}) }}" 
+                            class="btn btn-sm btn-info me-1 text-white d-inline-flex align-items-center">
+                            <i class="bi bi-file-earmark-medical"></i>
+                            <span class="d-none d-sm-inline ms-1">View Content</span>
+                        </a>
+                    </td>
+                    <td class="text-nowrap">
+                        {{ template.textContent|length > 50 
+                            ? template.textContent|slice(0, 50) ~ '…' 
+                            : template.textContent 
+                        }}
+                    </td>
+                    <td>
+                        {% if template.viewStatus == 5 %}
+                            <span class="btn btn-sm btn-success">Active</span>
+                        {% elseif template.viewStatus == 1 %}
+                            <span class="btn btn-sm btn-secondary">Inactive</span>
+                        {% else %}
+                            <span class="btn btn-sm btn-info">Other</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <div class="d-inline-flex flex-nowrap justify-content-end gap-1">
+                            <a href="{{ path('app_template_show', {'id': template.id}) }}" 
+                                class="btn btn-sm btn-info me-1 text-white d-inline-flex align-items-center">
+                                <i class="bi bi-eye"></i>
+                                <span class="d-none d-sm-inline ms-1">View</span>
+                            </a>
+                            <a href="{{ path('app_template_edit', {'id': template.id}) }}" 
+                                class="btn btn-sm btn-primary me-1 d-inline-flex align-items-center">
+                                <i class="bi bi-pencil"></i>
+                                <span class="d-none d-sm-inline ms-1">Edit</span>
+                            </a>
+                            {% include 'template/_delete_form.html.twig' with {
+                                'id': template.id, 
+                                button_class: 'btn btn-danger btn-sm d-inline-flex align-items-center'
+                            } %}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">
+                        <i class="bi bi-inbox fs-4"></i><br>No records found
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

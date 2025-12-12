@@ -1,0 +1,6 @@
+<form method="post" action="{{ path('app_admin_language_restore', {'id': language.id}) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to restore this item?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('restore' ~ language.id) }}">
+    <button class="btn btn-sm btn-outline-success" title="Restore Language">
+        <i class="bi bi-arrow-clockwise"></i>
+    </button>
+</form>

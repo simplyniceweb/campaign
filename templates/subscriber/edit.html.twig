@@ -1,0 +1,9 @@
+{% extends 'user.base.html.twig' %}
+
+{% block title %}Edit Subscriber{% endblock %}
+
+{% block body %}
+    <h1>📋 Edit Subscriber</h1>
+
+    {{ include('subscriber/_form.html.twig', {'button_label': 'Update'}) }}
+{% endblock %}

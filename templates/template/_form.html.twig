@@ -1,0 +1,36 @@
+<div class="container my-4">
+
+    {{ form_start(form, { attr: { class: 'needs-validation', novalidate: 'novalidate' } }) }}
+
+    {{ form_row(form._token) }}
+
+    <div class="mb-3">
+        {{ form_label(form.name, null, { label_attr: { class: 'ckeditor form-label fw-bold' } }) }}
+        {{ form_widget(form.name) }}
+        {{ form_errors(form.name) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.htmlContent, null, { label_attr: { class: 'ckeditor form-label fw-bold' } }) }}
+        {{ form_widget(form.htmlContent) }}
+        {{ form_errors(form.htmlContent) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.textContent, null, { label_attr: { class: 'form-label fw-bold' } }) }}
+        {{ form_widget(form.textContent) }}
+        {{ form_errors(form.textContent) }}
+    </div>
+
+
+
+    <a href="{{ path('app_template_index') }}" class="btn btn-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Back to list
+    </a>
+
+    <button type="submit" class="btn btn-sm btn-primary">
+        <i class="bi bi-save"></i> {{ button_label|default('Save') }}
+    </button>
+
+    {{ form_end(form) }}
+</div>

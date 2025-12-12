@@ -1,0 +1,57 @@
+{{ form_start(form, {'attr': {'class': 'row g-3'}}) }}
+
+<div class="col-md-6">
+    {{ form_row(form.email, {
+        'label': 'Email Address',
+        'attr': {'placeholder': 'subscriber@example.com', 'class': 'form-control'}
+    }) }}
+</div>
+
+<div class="col-md-6">
+    {{ form_row(form.firstName, {
+        'label': 'First Name',
+        'attr': {'placeholder': 'John', 'class': 'form-control'}
+    }) }}
+</div>
+
+<div class="col-md-6">
+    {{ form_row(form.lastName, {
+        'label': 'Last Name',
+        'attr': {'placeholder': 'Doe', 'class': 'form-control'}
+    }) }}
+</div>
+
+<div class="col-6">
+    {{ form_row(form.tags, {
+        'label': 'Tags',
+        'attr': {
+            'class': 'tags select2',
+            'placeholder': 'news, updates, offers',
+            'multiple': 'multiple'
+        }
+    }) }}
+</div>
+
+<div class="col-md-6">
+    {{ form_row(form.list, {
+        'label': 'Mailing List',
+        'attr': {'class': 'form-select'}
+    }) }}
+</div>
+
+<div class="col-md-6">
+    {{ form_row(form.language, {
+        'label': 'Preferred Language',
+        'attr': {'class': 'form-select'}
+    }) }}
+</div>
+
+<div class="col-12 text-start">
+    <a href="{{ path('app_subscriber_index') }}" class="btn btn-secondary btn-sm me-2"><i class="bi bi-arrow-left"></i> Back to list</a>
+    
+    <button class="btn btn-sm btn-primary">
+        <i class="bi bi-save"></i> {{ button_label|default('Save') }}
+    </button>
+</div>
+
+{{ form_end(form) }}
